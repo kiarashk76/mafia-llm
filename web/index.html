@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مافیا · Mafia — LLM &amp; Human</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="topbar">
+      <span class="title">مافیا · Mafia</span>
+      <span id="phase">setup</span>
+      <span class="badge" id="alivebadge"></span>
+      <span class="spacer"></span>
+      <label style="color:var(--muted);font-size:13px">view</label>
+      <select id="viewer"></select>
+      <div class="controls">
+        <button id="btn-start" class="primary">Start</button>
+        <button id="btn-pause" title="pause">⏸</button>
+        <button id="btn-step" title="step">⏭</button>
+        <button id="btn-resume" title="resume">▶</button>
+        <span class="speed">speed<input type="range" id="speed" min="0" max="4" step="0.5" value="0.6" /></span>
+        <button id="btn-download" title="download this game's log">⤓ log</button>
+        <button id="btn-new">New / replay</button>
+      </div>
+    </div>
+
+    <div id="main">
+      <div id="tablewrap">
+        <svg id="table"></svg>
+        <div id="action" class="hidden"></div>
+      </div>
+      <div id="side"></div>
+    </div>
+
+    <div id="log"></div>
+  </div>
+
+  <!-- setup modal -->
+  <div id="setup">
+    <div class="card">
+      <h2>مافیا · Mafia</h2>
+      <p>Set up a game. All-LLM by default — tick seats to play them yourself. The God view shows every role &amp; belief.</p>
+      <div class="row"><label>Players</label>
+        <select id="su-players"><option value="10">10 (classic)</option><option value="7">7 (small)</option></select></div>
+      <div class="row"><label>Model (LLM seats)</label><input type="text" id="su-model" value="gemini-2.5-flash-lite" /></div>
+      <div class="row"><label>Reactions</label>
+        <select id="su-react"><option value="sampled">sampled</option><option value="all">all</option><option value="off">off</option></select></div>
+      <div class="row"><label>Seed</label><input type="number" id="su-seed" value="1" style="width:90px" /></div>
+      <div class="row" style="display:block"><label>Human seats (the rest are AI)</label>
+        <div class="seatgrid" id="su-seats"></div></div>
+      <div class="row" style="justify-content:flex-end;margin-top:16px">
+        <button class="primary" id="su-create">Create &amp; connect</button>
+      </div>
+      <div class="row" style="display:block;border-top:1px solid var(--line);padding-top:12px;margin-top:12px">
+        <label>Or replay a finished game (full God-view, with thoughts)</label>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <select id="su-replay-list" style="flex:1"><option value="">— saved logs —</option></select>
+          <button id="su-replay-go">Replay</button>
+        </div>
+        <input type="file" id="su-replay-file" accept=".jsonl,.json,.txt" style="margin-top:6px" />
+      </div>
+      <p id="su-status" style="margin-top:8px"></p>
+    </div>
+  </div>
+
+  <script src="/static/table.js"></script>
+  <script src="/static/panels.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

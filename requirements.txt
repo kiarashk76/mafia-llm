@@ -1,0 +1,12 @@
+# Core runtime
+openai>=1.30            # OpenAI-compatible client (works with Gemini's endpoint)
+numpy>=1.24            # used by the image helper in llm/client.py
+
+# Web app
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.5
+
+# Tests
+pytest>=8.0
+httpx>=0.27            # FastAPI TestClient (WebSocket tests)
